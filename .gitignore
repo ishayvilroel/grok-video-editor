@@ -1,0 +1,11 @@
+# Modified by Grok Video Studio contributors, 2026-12-10 — see CHANGES.md
+node_modules
+dist
+data
+.env
+.env.*
+!.env.example
+*.log
+.claude/settings.local.json
+public/home/liquid.js
+films/out

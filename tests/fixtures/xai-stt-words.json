@@ -1,0 +1,10 @@
+{
+  "text": "Hello world",
+  "language": "en",
+  "duration": 1,
+  "words": [
+    { "text": "world", "start": 0.5, "end": 0.9 },
+    { "text": " ", "start": 0.4, "end": 0.5 },
+    { "text": " Hello ", "start": 0.01, "end": 0.38 }
+  ]
+}

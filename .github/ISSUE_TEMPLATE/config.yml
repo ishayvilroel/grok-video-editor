@@ -1,0 +1,6 @@
+# Modified by Grok Video Studio contributors, 2026-12-10 — see CHANGES.md
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/ishayvilroel/grok-video-studio/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.

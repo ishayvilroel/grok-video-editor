@@ -1,0 +1,83 @@
+# Modified by Grok Video Studio contributors, 2026-12-10 — see CHANGES.md
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check tracked paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z | {
+            forbidden=0
+            while IFS= read -r -d '' tracked_path; do
+              if [[ /$tracked_path != */data/* ]]; then
+                case "${tracked_path##*/}" in
+                  .env.example) continue ;;
+                  .env|.env.*) ;;
+                  *) continue ;;
+                esac
+              fi
+              printf 'Forbidden tracked path: %q\n' "$tracked_path" >&2
+              forbidden=1
+            done
+            if (( forbidden )); then
+              exit 1
+            fi
+            echo 'Tracked paths passed'
+          }
+
+      - name: Scan Git history and checkout for secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=8.30.1
+          archive="gitleaks_${version}_linux_x64.tar.gz"
+          sha256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          release="https://github.com/gitleaks/gitleaks/releases/download/v${version}"
+          tools_dir=$(mktemp -d)
+          trap 'rm -rf -- "$tools_dir"' EXIT
+          (
+            cd "$tools_dir"
+            curl --fail --silent --show-error --location --remote-name "$release/$archive"
+            printf '%s  %s\n' "$sha256" "$archive" | sha256sum --check --strict
+            tar -xzf "$archive" gitleaks
+          )
+          git_status=0
+          dir_status=0
+          "$tools_dir/gitleaks" git . --log-opts="--all" --redact --no-banner || git_status=$?
+          "$tools_dir/gitleaks" dir . --redact --no-banner || dir_status=$?
+          if (( git_status || dir_status )); then
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.x'
+      - name: Make FFmpeg available to the transcription tests
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:diff
+      - run: npm run test:edit
+      - run: npm audit --audit-level=high

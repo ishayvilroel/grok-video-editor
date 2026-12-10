@@ -1,0 +1,7 @@
+<!-- Modified by Grok Video Studio contributors, 2026-12-10 — see CHANGES.md -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Grok Video Studio play mark</title>
+  <rect width="64" height="64" fill="#14141b"/>
+  <rect x="12" y="17" width="40" height="30" rx="8" fill="#5de1ee"/>
+  <path d="M28 24.5 40 32l-12 7.5z" fill="#14141b"/>
+</svg>

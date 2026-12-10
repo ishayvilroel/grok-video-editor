@@ -1,0 +1,7 @@
+<!-- Modified by Grok Video Studio contributors, 2026-12-10 — see CHANGES.md -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 34">
+  <title>Grok Video Studio</title>
+  <rect x="1" y="5" width="32" height="24" rx="6" fill="#5de1ee"/>
+  <path d="M14 11 23.6 17 14 23z" fill="#14141b"/>
+  <text x="41" y="22" fill="#fff" font-family="system-ui, sans-serif" font-size="14" font-weight="650" textLength="130" lengthAdjust="spacingAndGlyphs">Grok Video Studio</text>
+</svg>
